@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "deep_ocean",
+  "displayName": "Deep Ocean",
+  "description": "Navy surfaces and a teal accent, easy on the eyes at night.",
+  "author": "Tsubaki",
+  "fontFamily": "Roboto",
+  "colors": {
+    "background": "#0B1220",
+    "onBackground": "#F2F6FA",
+    "surface": "#121B2C",
+    "onSurface": "#F2F6FA",
+    "surfaceVariant": "#1A263A",
+    "scrim": "#CC000000",
+    "accent": "#2BB3A8",
+    "onAccent": "#06201E",
+    "accentSecondary": "#7FD8F0",
+    "buttonNormal": "#1E2A40",
+    "buttonFocused": "#2BB3A8",
+    "buttonDisabled": "#1E1E1E",
+    "buttonActive": "#2BB3A8",
+    "onButtonNormal": "#F2F6FA",
+    "onButtonFocused": "#06201E",
+    "onButtonDisabled": "#666666",
+    "inputBackground": "#1E2A40",
+    "inputFocused": "#1E2A40",
+    "inputBorder": "#2F3F5A",
+    "inputBorderFocused": "#2BB3A8",
+    "rangeTrack": "#2F3F5A",
+    "rangeProgress": "#2BB3A8",
+    "rangeThumb": "#2BB3A8",
+    "seekbarBuffered": "#80FFFFFF",
+    "badgeBackground": "#2BB3A8",
+    "onBadge": "#06201E",
+    "badgeUnplayed": "#2BB3A8",
+    "badgeWatched": "#5BC98A",
+    "recordingActive": "#F44336",
+    "recordingScheduled": "#FF9800",
+    "error": "#F44336",
+    "card": "#121B2C"
+  },
+  "semantic": {
+    "statusAvailable": "#5BC98A",
+    "statusRequested": "#7FD8F0",
+    "statusPending": "#FF9800",
+    "statusDownloading": "#2BB3A8",
+    "statusError": "#F44336",
+    "mediaTypeBadgeMovie": "#2BB3A8",
+    "mediaTypeBadgeShow": "#7FD8F0"
+  },
+  "borders": {
+    "focusBorder": {
+      "color": "#2BB3A8",
+      "width": 2
+    },
+    "cardRadius": 8,
+    "chipRadius": 999,
+    "chipBackground": "#332BB3A8",
+    "navBorder": {
+      "color": "#2F3F5A",
+      "width": 1
+    }
+  },
+  "tsubaki": {
+    "status": {
+      "read": "#5BC98A",
+      "unread": "#2BB3A8",
+      "downloading": "#2BB3A8",
+      "failed": "#F44336",
+      "monitored": "#7FD8F0"
+    },
+    "reader": {
+      "background": "#05090F",
+      "gutter": "#05090F",
+      "progress": "#2BB3A8"
+    },
+    "ui": {
+      "textSecondary": "#A9B8CC",
+      "textDisabled": "#666666",
+      "divider": "#24324A",
+      "buttonStyle": "flat",
+      "dialogRadius": 16,
+      "inputRadius": 8,
+      "buttonRadius": 8
+    }
+  },
+  "version": "1.0.0"
+}

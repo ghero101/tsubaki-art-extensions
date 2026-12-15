@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "sakura_night",
+  "displayName": "Sakura Night",
+  "description": "Plum-black surfaces with a soft cherry-blossom pink accent.",
+  "author": "Tsubaki",
+  "fontFamily": "Roboto",
+  "colors": {
+    "background": "#141014",
+    "onBackground": "#FFFFFF",
+    "surface": "#1E181E",
+    "onSurface": "#FFFFFF",
+    "surfaceVariant": "#2A222A",
+    "scrim": "#CC000000",
+    "accent": "#E86A9A",
+    "onAccent": "#1A0E14",
+    "accentSecondary": "#F5A9C6",
+    "buttonNormal": "#2E262E",
+    "buttonFocused": "#E86A9A",
+    "buttonDisabled": "#1E1E1E",
+    "buttonActive": "#E86A9A",
+    "onButtonNormal": "#FFFFFF",
+    "onButtonFocused": "#1A0E14",
+    "onButtonDisabled": "#666666",
+    "inputBackground": "#2E262E",
+    "inputFocused": "#2E262E",
+    "inputBorder": "#4A3C4A",
+    "inputBorderFocused": "#E86A9A",
+    "rangeTrack": "#4A3C4A",
+    "rangeProgress": "#E86A9A",
+    "rangeThumb": "#E86A9A",
+    "seekbarBuffered": "#80FFFFFF",
+    "badgeBackground": "#E86A9A",
+    "onBadge": "#1A0E14",
+    "badgeUnplayed": "#E86A9A",
+    "badgeWatched": "#6CC48C",
+    "recordingActive": "#F44336",
+    "recordingScheduled": "#FF9800",
+    "error": "#F44336",
+    "card": "#1E181E"
+  },
+  "semantic": {
+    "statusAvailable": "#6CC48C",
+    "statusRequested": "#F5A9C6",
+    "statusPending": "#FF9800",
+    "statusDownloading": "#E86A9A",
+    "statusError": "#F44336",
+    "mediaTypeBadgeMovie": "#E86A9A",
+    "mediaTypeBadgeShow": "#F5A9C6"
+  },
+  "borders": {
+    "focusBorder": {
+      "color": "#E86A9A",
+      "width": 2
+    },
+    "cardRadius": 12,
+    "chipRadius": 999,
+    "chipBackground": "#33E86A9A",
+    "navBorder": {
+      "color": "#4A3C4A",
+      "width": 1
+    }
+  },
+  "tsubaki": {
+    "status": {
+      "read": "#6CC48C",
+      "unread": "#E86A9A",
+      "downloading": "#E86A9A",
+      "failed": "#F44336",
+      "monitored": "#F5A9C6"
+    },
+    "reader": {
+      "background": "#000000",
+      "gutter": "#000000",
+      "progress": "#E86A9A"
+    },
+    "ui": {
+      "textSecondary": "#C9B8C4",
+      "textDisabled": "#666666",
+      "divider": "#3A2E38",
+      "buttonStyle": "gradient",
+      "dialogRadius": 16,
+      "inputRadius": 8,
+      "buttonRadius": 8
+    }
+  },
+  "version": "1.0.0"
+}
