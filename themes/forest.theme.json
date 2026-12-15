@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "forest",
+  "displayName": "Forest",
+  "description": "Dark moss greens with an amber accent.",
+  "author": "Tsubaki",
+  "fontFamily": "Roboto",
+  "colors": {
+    "background": "#0F1410",
+    "onBackground": "#F4F6F0",
+    "surface": "#18201A",
+    "onSurface": "#F4F6F0",
+    "surfaceVariant": "#222C24",
+    "scrim": "#CC000000",
+    "accent": "#E0A43A",
+    "onAccent": "#1E1404",
+    "accentSecondary": "#9CCB6B",
+    "buttonNormal": "#26302A",
+    "buttonFocused": "#E0A43A",
+    "buttonDisabled": "#1E1E1E",
+    "buttonActive": "#E0A43A",
+    "onButtonNormal": "#F4F6F0",
+    "onButtonFocused": "#1E1404",
+    "onButtonDisabled": "#666666",
+    "inputBackground": "#26302A",
+    "inputFocused": "#26302A",
+    "inputBorder": "#3C4A3F",
+    "inputBorderFocused": "#E0A43A",
+    "rangeTrack": "#3C4A3F",
+    "rangeProgress": "#E0A43A",
+    "rangeThumb": "#E0A43A",
+    "seekbarBuffered": "#80FFFFFF",
+    "badgeBackground": "#E0A43A",
+    "onBadge": "#1E1404",
+    "badgeUnplayed": "#E0A43A",
+    "badgeWatched": "#7CC46A",
+    "recordingActive": "#F44336",
+    "recordingScheduled": "#FF9800",
+    "error": "#F44336",
+    "card": "#18201A"
+  },
+  "semantic": {
+    "statusAvailable": "#7CC46A",
+    "statusRequested": "#9CCB6B",
+    "statusPending": "#FF9800",
+    "statusDownloading": "#E0A43A",
+    "statusError": "#F44336",
+    "mediaTypeBadgeMovie": "#E0A43A",
+    "mediaTypeBadgeShow": "#9CCB6B"
+  },
+  "borders": {
+    "focusBorder": {
+      "color": "#E0A43A",
+      "width": 2
+    },
+    "cardRadius": 8,
+    "chipRadius": 999,
+    "chipBackground": "#33E0A43A",
+    "navBorder": {
+      "color": "#3C4A3F",
+      "width": 1
+    }
+  },
+  "tsubaki": {
+    "status": {
+      "read": "#7CC46A",
+      "unread": "#E0A43A",
+      "downloading": "#E0A43A",
+      "failed": "#F44336",
+      "monitored": "#9CCB6B"
+    },
+    "reader": {
+      "background": "#000000",
+      "gutter": "#000000",
+      "progress": "#E0A43A"
+    },
+    "ui": {
+      "textSecondary": "#B5BEB0",
+      "textDisabled": "#666666",
+      "divider": "#2C372E",
+      "buttonStyle": "flat",
+      "dialogRadius": 16,
+      "inputRadius": 8,
+      "buttonRadius": 8
+    }
+  },
+  "version": "1.0.0"
+}
