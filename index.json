@@ -1,6 +1,6 @@
 {
-  "version": 91,
-  "updated_at": "2026-07-22T09:39:15Z",
+  "version": 92,
+  "updated_at": "2026-12-15T07:25:36Z",
   "addons": [
     {
       "id": "danbooru",
@@ -309,6 +309,118 @@
       "previous_ids": [
         "xbooru-rhai"
       ]
+    },
+    {
+      "id": "deep_ocean",
+      "name": "Deep Ocean",
+      "addon_type": "theme",
+      "technology": "theme",
+      "version": "1.0.0",
+      "latest_version": "1.0.0",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/deep_ocean.theme.json",
+      "swatch": {
+        "background": "#0B1220",
+        "surface": "#121B2C",
+        "accent": "#2BB3A8",
+        "focus": "#2BB3A8"
+      },
+      "features": [
+        "fonts",
+        "reader"
+      ],
+      "description": "Navy surfaces and a teal accent, easy on the eyes at night.",
+      "author": "Tsubaki",
+      "versions": {
+        "1.0.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/deep_ocean.theme.json",
+          "released_at": "2026-12-15T07:25:36Z",
+          "changelog": "Updated"
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "addon_type": "theme",
+      "technology": "theme",
+      "version": "1.0.0",
+      "latest_version": "1.0.0",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/forest.theme.json",
+      "swatch": {
+        "background": "#0F1410",
+        "surface": "#18201A",
+        "accent": "#E0A43A",
+        "focus": "#E0A43A"
+      },
+      "features": [
+        "fonts",
+        "reader"
+      ],
+      "description": "Dark moss greens with an amber accent.",
+      "author": "Tsubaki",
+      "versions": {
+        "1.0.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/forest.theme.json",
+          "released_at": "2026-12-15T07:25:36Z",
+          "changelog": "Updated"
+        }
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "addon_type": "theme",
+      "technology": "theme",
+      "version": "1.0.0",
+      "latest_version": "1.0.0",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/paper.theme.json",
+      "swatch": {
+        "background": "#F4EDE1",
+        "surface": "#FBF6EC",
+        "accent": "#8A4B2A",
+        "focus": "#8A4B2A"
+      },
+      "features": [
+        "fonts",
+        "reader"
+      ],
+      "description": "A warm, sepia light theme with ink-dark text, made for long reading sessions.",
+      "author": "Tsubaki",
+      "versions": {
+        "1.0.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/paper.theme.json",
+          "released_at": "2026-12-15T07:25:36Z",
+          "changelog": "Updated"
+        }
+      }
+    },
+    {
+      "id": "sakura_night",
+      "name": "Sakura Night",
+      "addon_type": "theme",
+      "technology": "theme",
+      "version": "1.0.0",
+      "latest_version": "1.0.0",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/sakura_night.theme.json",
+      "swatch": {
+        "background": "#141014",
+        "surface": "#1E181E",
+        "accent": "#E86A9A",
+        "focus": "#E86A9A"
+      },
+      "features": [
+        "fonts",
+        "reader"
+      ],
+      "description": "Plum-black surfaces with a soft cherry-blossom pink accent.",
+      "author": "Tsubaki",
+      "versions": {
+        "1.0.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-art-extensions/master/themes/sakura_night.theme.json",
+          "released_at": "2026-12-15T07:25:36Z",
+          "changelog": "Updated"
+        }
+      }
     }
   ]
 }
