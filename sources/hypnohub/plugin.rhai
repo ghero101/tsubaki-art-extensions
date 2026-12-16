@@ -188,7 +188,7 @@ fn apply_filters(query, s) {
 fn search_series(query, page, auth) {
     let s = if settings != () { settings } else { #{} };
     let limit = 40;
-    let pid = page;
+    let pid = if page > 0 { page - 1 } else { 0 };  // pid is 0-based, Tsubaki pages 1-based
     let filtered_query = apply_filters(query, s);
     let search_tags = url_encode(filtered_query);
 
@@ -231,7 +231,7 @@ fn search_series(query, page, auth) {
 fn get_latest_updates(page, auth) {
     let s = if settings != () { settings } else { #{} };
     let limit = 40;
-    let pid = page;
+    let pid = if page > 0 { page - 1 } else { 0 };  // pid is 0-based, Tsubaki pages 1-based
 
     // Apply filters for browse
     let filtered_query = apply_filters("", s);

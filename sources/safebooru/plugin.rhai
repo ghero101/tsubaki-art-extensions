@@ -174,7 +174,7 @@ fn search_series(query, page, auth) {
     let tags = apply_filters(query, s);
     let limit = 40;
 
-    let url = `${API_URL}?page=dapi&s=post&q=index&json=1&limit=${limit}&pid=${page}&tags=` + url_encode(tags);
+    let url = `${API_URL}?page=dapi&s=post&q=index&json=1&limit=${limit}&pid=${if page > 0 { page - 1 } else { 0 }}&tags=` + url_encode(tags);
 
     let body = safe_get(url);
     let data = json_parse(body);
@@ -205,7 +205,7 @@ fn get_latest_updates(page, auth) {
     let s = if settings != () { settings } else { #{} };
     let limit = 40;
     let filtered = apply_filters("", s);
-    let url = `${API_URL}?page=dapi&s=post&q=index&json=1&limit=${limit}&pid=${page}&tags=` + url_encode(filtered);
+    let url = `${API_URL}?page=dapi&s=post&q=index&json=1&limit=${limit}&pid=${if page > 0 { page - 1 } else { 0 }}&tags=` + url_encode(filtered);
 
     let body = safe_get(url);
     let data = json_parse(body);
@@ -236,7 +236,7 @@ fn get_popular(page, auth) {
     let s = if settings != () { settings } else { #{} };
     let limit = 40;
     let filtered = apply_filters("sort:score", s);
-    let url = `${API_URL}?page=dapi&s=post&q=index&json=1&limit=${limit}&pid=${page}&tags=` + url_encode(filtered);
+    let url = `${API_URL}?page=dapi&s=post&q=index&json=1&limit=${limit}&pid=${if page > 0 { page - 1 } else { 0 }}&tags=` + url_encode(filtered);
 
     let body = safe_get(url);
     let data = json_parse(body);
