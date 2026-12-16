@@ -197,7 +197,7 @@ fn search_series(query, page, auth) {
     let filtered_query = apply_tag_filters(query, s);
 
     // Build the API URL - pid is 0-indexed in Rule34 API
-    let pid = page;
+    let pid = if page > 0 { page - 1 } else { 0 };  // pid is 0-based, Tsubaki pages 1-based
     let search_tags = url_encode(filtered_query);
     let auth_params = build_auth_params(auth);
 
@@ -261,7 +261,7 @@ fn get_latest_updates(page, auth) {
     // Access settings from global scope (injected by scraper)
     let s = if settings != () { settings } else { #{} };
     let limit = get_limit_from_settings(s);
-    let pid = page;
+    let pid = if page > 0 { page - 1 } else { 0 };  // pid is 0-based, Tsubaki pages 1-based
     let auth_params = build_auth_params(auth);
 
     // Check if auth is provided - Rule34 API requires authentication

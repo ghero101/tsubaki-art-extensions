@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "xbooru",
   "name": "XBooru",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Search and browse XBooru for anime-style artwork. Contains adult content - 18+ only.",
   "author": {
     "name": "Tsubaki Community",

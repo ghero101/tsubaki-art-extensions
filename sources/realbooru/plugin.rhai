@@ -118,15 +118,45 @@ fn derive_file_url(thumbnail_url) {
     file_url
 }
 
+/// Realbooru lists 42 posts per page and its `pid` is a post OFFSET, not a
+/// page number. Tsubaki pages are 1-based. (A function, not a const: script
+/// consts declared below the first fn aren't visible inside functions.)
+fn posts_per_page() { 42 }
+
+fn page_offset(page) {
+    let p = if page == () { 1 } else { page };
+    if p < 1 { p = 1; }
+    (p - 1) * posts_per_page()
+}
+
+/// Tags that mark a post as a video (no sample image exists for those).
+fn looks_like_video(tag_list) {
+    for tag in tag_list {
+        let t = tag.to_lower();
+        if t == "webm" || t == "video" || t == "mp4" || t == "sound" || t == "animated" {
+            return true;
+        }
+    }
+    false
+}
+
+/// The listing only carries the 112x150 thumbnail. Every still image larger
+/// than the board's sample size also has an ~850px sample, always .jpg, at
+/// /samples/xx/yy/sample_HASH.jpg. The full file's extension varies
+/// (.jpeg/.png/.webm), so the original is fetched by get_chapter_pages.
+fn derive_sample_url(thumbnail_url) {
+    if thumbnail_url == () || thumbnail_url == "" || !thumbnail_url.contains("/thumbnails/") {
+        return ();
+    }
+    let s = thumbnail_url.replace("/thumbnails/", "/samples/");
+    s.replace("/thumbnail_", "/sample_")
+}
+
 /// Build result from scraped HTML elements
 fn build_scraped_result(post_id, preview_url, tags_string) {
     if post_id == () || post_id == "" {
         return ();
     }
-
-    // Note: We don't derive file_url from thumbnail because Realbooru uses
-    // different extensions (.jpg thumbnail vs .jpeg/.png/.webm full image).
-    // The frontend should use get_chapter_pages for the actual image URL.
 
     // Parse tags into array - Realbooru uses comma-separated tags
     let tag_list = [];
@@ -155,6 +185,11 @@ fn build_scraped_result(post_id, preview_url, tags_string) {
         title = `Post ${post_id}`;
     }
 
+    let is_video = looks_like_video(tag_list);
+    // Videos have no sample; the UI falls back to the thumbnail when a
+    // sample 404s (small images have none either).
+    let sample_url = if is_video { () } else { derive_sample_url(preview_url) };
+
     #{
         id: post_id,
         title: title,
@@ -170,12 +205,15 @@ fn build_scraped_result(post_id, preview_url, tags_string) {
         content_rating: "nsfw",
         url: `${REALBOORU_BASE}/index.php?page=post&s=view&id=${post_id}`,
         extra: #{
-            file_url: (),  // Use get_chapter_pages - thumbnail extension differs from actual
-            sample_url: preview_url,
+            // The original's extension is unknown from the listing: the
+            // preview asks get_chapter_pages for it.
+            file_url: (),
+            sample_url: sample_url,
+            preview_url: preview_url,
             width: (),
             height: (),
             score: (),
-            is_video: false,
+            is_video: is_video,
             source: (),
             source_site: "realbooru"
         }
@@ -406,8 +444,7 @@ fn apply_filters(query, s) {
 /// Search RealBooru for content matching tags (HTML scraping version)
 fn search_series(query, page, auth) {
     let s = if settings != () { settings } else { #{} };
-    let limit = 40;
-    let pid = page;
+    let pid = page_offset(page);
     let filtered_query = apply_filters(query, s);
     let search_tags = url_encode(filtered_query);
 
@@ -436,7 +473,8 @@ fn search_series(query, page, auth) {
 
     #{
         series: results,
-        has_more: results.len() >= 20,  // Assume more if we got a decent number
+        // The pager links the next offset when there is one.
+        has_more: response_text.contains(`pid=${pid + posts_per_page()}"`),
         total: ()
     }
 }
@@ -444,8 +482,7 @@ fn search_series(query, page, auth) {
 /// Get latest updates (used for browse) - HTML scraping version
 fn get_latest_updates(page, auth) {
     let s = if settings != () { settings } else { #{} };
-    let limit = 40;
-    let pid = page;
+    let pid = page_offset(page);
 
     // Apply filters for browse
     let filtered_query = apply_filters("", s);
@@ -479,7 +516,8 @@ fn get_latest_updates(page, auth) {
 
     #{
         series: results,
-        has_more: results.len() >= 20,  // Assume more if we got a decent number
+        // The pager links the next offset when there is one.
+        has_more: response_text.contains(`pid=${pid + posts_per_page()}"`),
         total: ()
     }
 }
